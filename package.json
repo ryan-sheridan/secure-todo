@@ -1,0 +1,28 @@
+{
+  "name": "secure-todo",
+  "version": "1.0.0",
+  "description": "a secure todo application",
+  "keywords": [
+    "todo",
+    "secure"
+  ],
+  "license": "MIT",
+  "author": "Ryan Sheridan",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "echo \"not implemented\""
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^13.2.0",
+    "cookie-parser": "^1.4.7",
+    "csurf": "^1.11.0",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0"
+  }
+}
