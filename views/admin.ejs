@@ -20,4 +20,26 @@
   </tbody>
 </table>
 
+<!-- audit log -->
+<h2 class="h4 mt-5 mb-3">Audit Log</h2>
+
+<table class="table table-sm" id="audit-log">
+  <thead>
+    <tr><th>Time</th><th>User</th><th>Action</th><th>IP</th></tr>
+  </thead>
+  <tbody>
+    <% if (audit.length === 0) { %>
+      <tr><td colspan="4" class="text-muted">No events logged yet.</td></tr>
+    <% } %>
+    <% audit.forEach(function (a) { %>
+      <tr>
+        <td><%= a.timestamp %></td>
+        <td><%= a.username || '-' %></td>
+        <td><code><%= a.action %></code></td>
+        <td><%= a.ip_address || '-' %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
 <%- include('partials/foot') %>

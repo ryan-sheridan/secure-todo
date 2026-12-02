@@ -68,7 +68,7 @@ app.get('/todos', requireAuth, (req, res) => {
 
 // admin page requires valid admin session
 app.get('/admin', requireAdmin, (req, res) => {
-  res.render('admin', { todos: todos.listAll() });
+  res.render('admin', { todos: todos.listAll(), audit: audit.recent(50) });
 });
 
 // handle form post request register
