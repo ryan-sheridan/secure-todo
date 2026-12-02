@@ -5,9 +5,13 @@ const session = require('express-session');
 const users = require('./services/userService');
 const todos = require('./services/todoService');
 const audit = require('./services/auditService');
+const { getInstance } = require('./services/database');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+// create database on startup if not exists
+getInstance();
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
