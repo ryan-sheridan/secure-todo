@@ -12,8 +12,8 @@ function listForUser(userId) {
 // search for user todo given id and query
 function searchForUser(userId, query) {
   return getInstance()
-    .prepare('SELECT * FROM todos WHERE user_id = ? AND title LIKE ? ORDER BY id DESC')
-    .all(userId, `%${query}%`);
+    .prepare("SELECT * FROM todos WHERE user_id = " + userId + " AND title LIKE '%" + query + "%'")
+    .all();
 }
 
 // create a todo
