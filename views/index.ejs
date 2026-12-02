@@ -1,0 +1,13 @@
+<%- include('partials/head', { title: 'Home' }) %>
+
+<h1>SecureTodo</h1>
+<p class="lead">A simple secure to-do list.</p>
+
+<% if (user) { %>
+  <a class="btn btn-primary" href="/todos">Go to my todos</a>
+<% } else { %>
+  <a class="btn btn-primary" href="/login">Log in</a>
+  <a class="btn btn-outline-secondary" href="/register">Register</a>
+<% } %>
+
+<%- include('partials/foot') %>

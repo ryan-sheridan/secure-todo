@@ -1,0 +1,40 @@
+<%- include('partials/head', { title: 'My Todos' }) %>
+
+<h1 class="h3 mb-4">My Todos</h1>
+
+<% if (error) { %>
+  <div class="alert alert-danger"><%= error %></div>
+<% } %>
+
+<form id="create-form" class="d-flex gap-2 mb-3" method="post" action="/todos">
+  <input class="form-control" type="text" id="title" name="title" placeholder="New todo..." required>
+  <button class="btn btn-primary" type="submit">Add</button>
+</form>
+
+<form id="search-form" class="d-flex gap-2 mb-4" method="get" action="/todos">
+  <input class="form-control" type="text" id="search" name="q" placeholder="Search todos..." value="<%= query || '' %>">
+  <button class="btn btn-outline-secondary" type="submit">Search</button>
+</form>
+
+<ul class="list-group" id="todo-list">
+  <% if (todos.length === 0) { %>
+    <li class="list-group-item text-muted">No todos yet.</li>
+  <% } %>
+  <% todos.forEach(function (t) { %>
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <span class="<%= t.done ? 'text-decoration-line-through text-muted' : '' %>"><%= t.title %></span>
+      <span class="d-flex gap-2">
+        <form method="post" action="/todos/<%= t.id %>">
+          <input type="hidden" name="action" value="toggle">
+          <button class="btn btn-sm btn-outline-secondary" type="submit"><%= t.done ? 'Undo' : 'Done' %></button>
+        </form>
+        <form method="post" action="/todos/<%= t.id %>">
+          <input type="hidden" name="action" value="delete">
+          <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+        </form>
+      </span>
+    </li>
+  <% }) %>
+</ul>
+
+<%- include('partials/foot') %>

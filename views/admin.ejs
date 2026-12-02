@@ -1,0 +1,23 @@
+<%- include('partials/head', { title: 'Admin' }) %>
+
+<h1 class="h3 mb-4">All Todos (Admin)</h1>
+
+<table class="table" id="all-todos">
+  <thead>
+    <tr><th>User</th><th>Todo</th><th>Done</th></tr>
+  </thead>
+  <tbody>
+    <% if (todos.length === 0) { %>
+      <tr><td colspan="3" class="text-muted">No todos yet.</td></tr>
+    <% } %>
+    <% todos.forEach(function (t) { %>
+      <tr>
+        <td><%= t.username %></td>
+        <td><%= t.title %></td>
+        <td><%= t.done ? 'Yes' : 'No' %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<%- include('partials/foot') %>
