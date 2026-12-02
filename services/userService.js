@@ -16,11 +16,11 @@ function verifyPassword(password, hash) {
 // ---
 
 // creates a user
-async function createUser(email, username, password) {
+async function createUser(email, username, password, role = 'user') {
   const hash = await hashPassword(password);
   const info = getInstance()
-    .prepare('INSERT INTO users (email, username, password_hash) VALUES (?, ?, ?)')
-    .run(email, username, hash);
+    .prepare('INSERT INTO users (email, username, password_hash, role) VALUES (?, ?, ?, ?)')
+    .run(email, username, hash, role);
   return Number(info.lastInsertRowid);
 }
 

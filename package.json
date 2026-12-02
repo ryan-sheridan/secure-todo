@@ -13,7 +13,8 @@
   "scripts": {
     "start": "node app.js",
     "dev": "nodemon app.js",
-    "test": "echo \"not implemented\""
+    "test": "playwright test", "//": "TODOOOOOO: implement playwright testing",
+    "create-admin": "node scripts/create-admin.js"
   },
   "dependencies": {
     "argon2": "^0.45.2",

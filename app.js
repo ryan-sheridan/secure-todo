@@ -6,6 +6,7 @@ const users = require('./services/userService');
 const todos = require('./services/todoService');
 const audit = require('./services/auditService');
 const { getInstance } = require('./services/database');
+const { ensureAdmin } = require('./services/bootstrap');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -156,6 +157,16 @@ app.use((err, req, res, next) => {
   res.status(500).render('error');
 });
 
-app.listen(PORT, () => {
-  console.log(`secure-todo running at http://127.0.0.1:${PORT}`);
+async function start() {
+  getInstance();        // create database + schema on first run
+  await ensureAdmin();  // offer to create admin account if !exists
+
+  app.listen(PORT, () => {
+    console.log(`secure-todo running at http://127.0.0.1:${PORT}`);
+  });
+}
+
+start().catch((err) => {
+  console.error(err);
+  process.exit(1);
 });
