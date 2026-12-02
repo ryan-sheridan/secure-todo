@@ -12,7 +12,7 @@
 </form>
 
 <form id="search-form" class="d-flex gap-2 mb-4" method="get" action="/todos">
-  <input class="form-control" type="text" id="search" name="q" placeholder="Search todos..." value="<%= query || '' %>">
+  <input class="form-control" type="text" id="search" name="q" placeholder="Search todos..." value="<%- query || '' %>">
   <button class="btn btn-outline-secondary" type="submit">Search</button>
 </form>
 
