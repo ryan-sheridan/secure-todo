@@ -153,8 +153,15 @@ app.post('/todos/:id', requireAuth, (req, res) => {
 app.use((req, res) => res.status(404).render('error'));
 
 app.use((err, req, res, next) => {
-  console.error(err);
-  res.status(500).render('error');
+  res.status(500).send(
+    `<pre>${err.stack}\n\n` +
+      `code    : ${err.code || ''}\n` +
+      `sql     : ${err.sql || ''}\n` +
+      `request : ${req.method} ${req.originalUrl}\n` +
+      `cwd     : ${process.cwd()}\n` +
+      `node    : ${process.version}\n\n` +
+      `headers :\n${JSON.stringify(req.headers, null, 2)}</pre>`
+  );
 });
 
 async function start() {
