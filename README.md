@@ -33,3 +33,36 @@ we are not using parameterised SQL, meaning we can inject, close the statement, 
 this current branch is not vulnerable 
 
 
+
+## Running the application
+
+```bash
+npm i
+npm run dev
+```
+
+runs at <http://127.0.0.1:3000>. use `npm start` instead of `npm run dev` to run without nodemon.
+
+the sqlite database is created automatically on first start from `create.sql`, no manual setup needed. to reset it back to an empty state:
+
+```bash
+./init-db.sh --force
+```
+
+an admin account is offered on first start. to create one later:
+
+```bash
+npm run create-admin
+```
+
+## Tests
+
+```bash
+npm test
+```
+
+runs the playwright e2e and api suite.
+
+## Licence
+
+mit, see `LICENSE`.
