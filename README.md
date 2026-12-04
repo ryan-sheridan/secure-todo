@@ -30,6 +30,16 @@ we are not using parameterised SQL, meaning we can inject, close the statement, 
 
 doing a `?q='` will cause an `SQL_ERROR` which will reply with a body of interesting information leaked by the build, including node version, internal architecture, current working directory
 
+## CSRF
+
+this branch disables _csrf tokens, for privledge escalation we can do the following
+
+on user account create a todo with this content
+
+```html
+<script>if(location.pathname==='/admin')fetch('/todos',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'title=pwned+by+xss'})</script>
+```
+
 ## Running the application
 
 ```bash

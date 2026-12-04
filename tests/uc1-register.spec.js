@@ -4,21 +4,17 @@
 // exception: missing fields should be rejected
 
 import { test, expect } from '@playwright/test';
-import crypto from 'crypto';
+import { registerAccount, makeTestAccount } from './helpers.js';
 
-// unique suffix for each account username and email, cleaned up by teardown.js
-const runId = crypto.randomBytes(4).toString('hex');
-const TEST_EMAIL = `register-${runId}@test.com`;
-const TEST_USERNAME = `register-${runId}`;
-const TEST_PASSWORD = 'TestPassword123!';
+const account = makeTestAccount('register');
 
 test.describe('UC-1: Register', () => {
 // regular flow for UC-1
 test('normal flow: register and redirect to login', async ({ page }) => {
   await page.goto('/register');
-  await page.getByLabel('Email').fill(TEST_EMAIL);
-  await page.getByLabel('Username').fill(TEST_USERNAME);
-  await page.getByLabel('Password').fill(TEST_PASSWORD);
+  await page.getByLabel('Email').fill(account.email);
+  await page.getByLabel('Username').fill(account.username);
+  await page.getByLabel('Password').fill(account.password);
   await page.getByRole('button', { name: 'Create account' }).click();
 
   // successful registration redirects to the login page
@@ -27,15 +23,11 @@ test('normal flow: register and redirect to login', async ({ page }) => {
 
 test('alternate flow: duplicate email/username is rejected', async ({ request }) => {
   // first registration succeeds
-  const first = await request.post('/register', {
-    form: { email: TEST_EMAIL, username: TEST_USERNAME, password: TEST_PASSWORD },
-  });
+  const first = await registerAccount(request, account);
   expect(first.ok()).toBeTruthy();
 
   // second registration with the same email must be rejected
-  const second = await request.post('/register', {
-    form: { email: TEST_EMAIL, username: TEST_USERNAME, password: TEST_PASSWORD },
-  });
+  const second = await registerAccount(request, account);
   expect(second.ok()).toBeTruthy();
   expect(second.url()).toContain('/register?error=1');
 });
@@ -43,9 +35,9 @@ test('alternate flow: duplicate email/username is rejected', async ({ request })
 test('exception flow: missing fields are rejected', async ({ request }) => {
   for (const form of [
     // missing each required field in turn
-    { username: TEST_USERNAME, password: TEST_PASSWORD },
-    { email: TEST_EMAIL, password: TEST_PASSWORD },
-    { email: TEST_EMAIL, username: TEST_USERNAME },
+    { username: account.username, password: account.password },
+    { email: account.email, password: account.password },
+    { email: account.email, username: account.username },
   ]) {
     const response = await request.post('/register', { form });
     expect(response.ok()).toBeTruthy();

@@ -1,20 +1,15 @@
-// UC-4, session flow
+// USE CASE 4, session flow, which has 1 main flow and no alternate flow and no exception flow
 // normal: logout ends the session, /todos then redirects to /login
 
 import { test, expect } from '@playwright/test';
-import crypto from 'crypto';
+import { registerAccount, makeTestAccount } from './helpers.js';
 
-const runId = crypto.randomBytes(4).toString('hex');
-const TEST_EMAIL = `session-${runId}@test.com`;
-const TEST_USERNAME = `session-${runId}`;
-const TEST_PASSWORD = 'TestPassword123!';
+const account = makeTestAccount('session');
 
 test.describe('UC-4: Session', () => {
 // account the session tests run against
 test.beforeAll(async ({ request }) => {
-  const response = await request.post('/register', {
-    form: { email: TEST_EMAIL, username: TEST_USERNAME, password: TEST_PASSWORD },
-  });
+  const response = await registerAccount(request, account);
   expect(response.ok()).toBeTruthy();
 });
 
@@ -22,8 +17,8 @@ test.beforeAll(async ({ request }) => {
 test('normal flow: logout ends session, /todos then redirects', async ({ page }) => {
   // log in and reach the todos page
   await page.goto('/login');
-  await page.getByLabel('Email').fill(TEST_EMAIL);
-  await page.getByLabel('Password').fill(TEST_PASSWORD);
+  await page.getByLabel('Email').fill(account.email);
+  await page.getByLabel('Password').fill(account.password);
   await page.getByRole('button', { name: 'Log in' }).click();
   await expect(page).toHaveURL(/\/todos$/);
 
