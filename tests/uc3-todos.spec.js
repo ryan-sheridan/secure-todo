@@ -1,4 +1,4 @@
-// UC-3, manage todos flow, which has 4 main flows and no alternate flow
+// USE CASE 3, manage todos flow, which has 4 main flows and no alternate flow
 // normal: create a todo
 // normal: toggle done / undo
 // normal: delete a todo
@@ -6,33 +6,22 @@
 // exception: empty title should be rejected
 
 import { test, expect } from '@playwright/test';
-import crypto from 'crypto';
+import { getCsrfToken, registerAccount, makeTestAccount, login } from './helpers.js';
 
-const runId = crypto.randomBytes(4).toString('hex');
-const TEST_EMAIL = `todos-${runId}@test.com`;
-const TEST_USERNAME = `todos-${runId}`;
-const TEST_PASSWORD = 'TestPassword123!';
+const account = makeTestAccount('todos');
 
-const TODO_PREFIX = `uc3-${runId}`;
+// unique prefix for the todos created in this run
+const TODO_PREFIX = `uc3`;
 
 test.describe('UC-3: Manage Todos', () => {
 // account the todos tests run against
 test.beforeAll(async ({ request }) => {
-  const response = await request.post('/register', {
-    form: { email: TEST_EMAIL, username: TEST_USERNAME, password: TEST_PASSWORD },
-  });
+  const response = await registerAccount(request, account);
   expect(response.ok()).toBeTruthy();
 });
 
-async function login(page) {
-  await page.request.post('/login', {
-    form: { email: TEST_EMAIL, password: TEST_PASSWORD },
-  });
-  await page.goto('/todos');
-}
-
 test('normal flow: create a todo', async ({ page }) => {
-  await login(page);
+  await login(page, account);
 
   const title = `${TODO_PREFIX}-buy-milk`;
   await page.getByPlaceholder('New todo...').fill(title);
@@ -45,7 +34,7 @@ test('normal flow: create a todo', async ({ page }) => {
 });
 
 test('normal flow: toggle done / undo', async ({ page }) => {
-  await login(page);
+  await login(page, account);
 
   const title = `${TODO_PREFIX}-toggle-me`;
   await page.getByPlaceholder('New todo...').fill(title);
@@ -64,7 +53,7 @@ test('normal flow: toggle done / undo', async ({ page }) => {
 });
 
 test('normal flow: delete a todo', async ({ page }) => {
-  await login(page);
+  await login(page, account);
 
   const title = `${TODO_PREFIX}-delete-me`;
   await page.getByPlaceholder('New todo...').fill(title);
@@ -77,7 +66,7 @@ test('normal flow: delete a todo', async ({ page }) => {
 });
 
 test('normal flow: search todos', async ({ page }) => {
-  await login(page);
+  await login(page, account);
 
   // create two todos, only one matches the search term
   await page.getByPlaceholder('New todo...').fill(`${TODO_PREFIX}-alpha`);
@@ -93,21 +82,19 @@ test('normal flow: search todos', async ({ page }) => {
 });
 
 test('exception flow: empty title is rejected', async ({ request }) => {
-  // authenticate the request context
+  // authenticate the request
   const loginResponse = await request.post('/login', {
-    form: { email: TEST_EMAIL, password: TEST_PASSWORD },
+    form: { _csrf: await getCsrfToken(request), email: account.email, password: account.password },
   });
   expect(loginResponse.ok()).toBeTruthy();
 
-  // empty title rejected
   const before = await request.get('/todos');
   const beforeCount = (await before.text()).split('list-group-item d-flex').length - 1;
 
-  const response = await request.post('/todos', { form: { title: '   ' } });
+  const response = await request.post('/todos', { form: { title: '   ', _csrf: await getCsrfToken(request) } });
   expect(response.ok()).toBeTruthy();
   expect(response.url()).toContain('/todos');
 
-  // todo count didnt change, nothing created
   const after = await request.get('/todos');
   const afterCount = (await after.text()).split('list-group-item d-flex').length - 1;
   expect(afterCount).toBe(beforeCount);

@@ -19,6 +19,7 @@
           <li class="nav-item"><span class="nav-link disabled"><%= user.username %></span></li>
           <li class="nav-item">
             <form method="post" action="/logout" class="d-inline">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
               <button class="btn btn-link nav-link" type="submit">Log out</button>
             </form>
           </li>
