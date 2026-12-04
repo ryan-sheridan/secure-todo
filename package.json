@@ -13,7 +13,7 @@
   "scripts": {
     "start": "node app.js",
     "dev": "nodemon app.js",
-    "test": "playwright test", "//": "TODOOOOOO: implement playwright testing",
+    "test": "playwright test",
     "create-admin": "node scripts/create-admin.js"
   },
   "dependencies": {
