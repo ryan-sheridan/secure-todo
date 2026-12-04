@@ -28,7 +28,7 @@ jobs:
 
       - name: ZAP Full Scan (DAST)
         run: |
-          docker run --rm --network host \
+          docker run --rm --network host --user root \
             -v ${GITHUB_WORKSPACE}:/zap/wrk/:rw \
             -t ghcr.io/zaproxy/zaproxy:stable zap-full-scan.py \
             -t http://localhost:3000 \
