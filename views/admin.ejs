@@ -13,7 +13,7 @@
     <% todos.forEach(function (t) { %>
       <tr>
         <td><%= t.username %></td>
-        <td><%= t.title %></td>
+        <td><%- t.title %></td>
         <td><%= t.done ? 'Yes' : 'No' %></td>
       </tr>
     <% }) %>
