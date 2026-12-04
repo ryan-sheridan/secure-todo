@@ -7,6 +7,7 @@
 <% } %>
 
 <form id="create-form" class="d-flex gap-2 mb-3" method="post" action="/todos">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
   <input class="form-control" type="text" id="title" name="title" placeholder="New todo..." required>
   <button class="btn btn-primary" type="submit">Add</button>
 </form>
@@ -25,10 +26,12 @@
       <span class="<%= t.done ? 'text-decoration-line-through text-muted' : '' %>"><%= t.title %></span>
       <span class="d-flex gap-2">
         <form method="post" action="/todos/<%= t.id %>">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
           <input type="hidden" name="action" value="toggle">
           <button class="btn btn-sm btn-outline-secondary" type="submit"><%= t.done ? 'Undo' : 'Done' %></button>
         </form>
         <form method="post" action="/todos/<%= t.id %>">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
           <input type="hidden" name="action" value="delete">
           <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
         </form>

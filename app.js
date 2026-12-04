@@ -1,4 +1,5 @@
 const path = require('path');
+const crypto = require('crypto');
 const express = require('express');
 const session = require('express-session');
 
@@ -31,8 +32,23 @@ app.use(
 
 app.use((req, res, next) => {
   res.locals.user = req.session.user || null;
+  if (!req.session.csrfToken) {
+    req.session.csrfToken = crypto.randomBytes(32).toString('hex');
+  }
+  res.locals.csrfToken = req.session.csrfToken;
   next();
 });
+
+// verify token on every post request
+app.use((req, res, next) => {
+  if (req.method !== 'POST') return next();
+  if (req.body._csrf !== req.session.csrfToken) {
+    audit.record(req.session.user?.id ?? null, 'csrf_reject', req.ip);
+    return res.status(403).render('403');
+  }
+  next();
+});
+
 
 function requireAuth(req, res, next) {
   if (!req.session.user) return res.redirect('/login');
