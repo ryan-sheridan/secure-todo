@@ -3,7 +3,7 @@ const path = require('path');
 const Database = require('better-sqlite3');
 
 const DB_PATH = path.join(__dirname, '..', 'data', 'securetodo.db');
-const SCHEMA_PATH = path.join(__dirname, '..', 'create.sql');
+const SCHEMA_PATH = path.join(__dirname, '..', '..', 'database', 'create.sql');
 
 let instance = null;
 

@@ -32,10 +32,10 @@ npm run dev
 
 the app runs at <http://127.0.0.1:3000>. use `npm start` instead of `npm run dev` to run without nodemon.
 
-the sqlite database is created automatically on first start from `create.sql`, no manual setup needed. to reset it back to an empty state:
+the sqlite database is created automatically on first start from `database/create.sql`, no manual setup needed. to reset it back to an empty state:
 
 ```bash
-./init-db.sh --force
+./database/init-db.sh --force
 ```
 
 an admin account is offered on first start. to create one later:

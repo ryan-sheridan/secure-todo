@@ -1,4 +1,4 @@
-const { getInstance } = require('../services/database');
+const { getInstance } = require('../src/services/database');
 
 // remove accounts created by tests
 async function teardown() {

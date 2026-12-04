@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
-const { getInstance } = require('../services/database');
-const { hasAdmin, createAdminInteractive } = require('../services/bootstrap');
+const { getInstance } = require('../src/services/database');
+const { hasAdmin, createAdminInteractive } = require('../src/services/bootstrap');
 
 async function main() {
   getInstance();
