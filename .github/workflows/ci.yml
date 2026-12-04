@@ -20,7 +20,7 @@ jobs:
 
       - name: Start application
         run: |
-          npm run dev &
+          npm start &
           for i in {1..30}; do
             curl -sf http://localhost:3000 && break
             sleep 2
