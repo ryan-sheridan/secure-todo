@@ -1,0 +1,45 @@
+name: CI
+
+on: push
+
+jobs:
+  dast:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Start application
+        run: |
+          npm run dev &
+          for i in {1..30}; do
+            curl -sf http://localhost:3000 && break
+            sleep 2
+          done
+
+      - name: ZAP Full Scan (DAST)
+        run: |
+          docker run --rm --network host \
+            -v ${GITHUB_WORKSPACE}:/zap/wrk/:rw \
+            -t ghcr.io/zaproxy/zaproxy:stable zap-full-scan.py \
+            -t http://localhost:3000 \
+            -a -I -r zap_report.html || exit_code=$?
+          if [ -n "$exit_code" ] && [ "$exit_code" -gt 3 ]; then
+            exit "$exit_code"
+          fi
+
+      - name: Upload ZAP report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zap-report
+          path: zap_report.html
