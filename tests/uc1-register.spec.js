@@ -12,6 +12,7 @@ const TEST_EMAIL = `register-${runId}@test.com`;
 const TEST_USERNAME = `register-${runId}`;
 const TEST_PASSWORD = 'TestPassword123!';
 
+test.describe('UC-1: Register', () => {
 // regular flow for UC-1
 test('normal flow: register and redirect to login', async ({ page }) => {
   await page.goto('/register');
@@ -50,4 +51,5 @@ test('exception flow: missing fields are rejected', async ({ request }) => {
     expect(response.ok()).toBeTruthy();
     expect(response.url()).toContain('/register?error=1');
   }
+});
 });
