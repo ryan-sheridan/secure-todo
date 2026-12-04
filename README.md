@@ -26,13 +26,9 @@ we are not using parameterised SQL, meaning we can inject, close the statement, 
 
 `http://localhost:3000/todos?q=%27%20OR%201=1%20--`
 
-## RCE
+## Sensitive Data Exposure
 
-**just for fun**, I downgraded my express version to a version from 2022 which had template injection I could use for RCE, a PoC is contained on the branch `feature/rce`
-
-this current branch is not vulnerable 
-
-
+doing a `?q='` will cause an `SQL_ERROR` which will reply with a body of interesting information leaked by the build, including node version, internal architecture, current working directory
 
 ## Running the application
 
